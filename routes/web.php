@@ -1,7 +1,10 @@
 <?php
 
+use App\Http\Controllers\ContentController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [ContentController::class, 'home'])->name('home');
+Route::get('/articles', [ContentController::class, 'index'])->name('articles.index');
+Route::get('/articles/{slug}', [ContentController::class, 'show'])->name('articles.show');
+Route::get('/about', [ContentController::class, 'about'])->name('about');
+Route::get('/privacy', [ContentController::class, 'privacy'])->name('privacy');
