@@ -112,10 +112,24 @@ class ContentPagesTest extends TestCase
     {
         config(['pokeca.contact_form_url' => null]);
         $this->get('/about')->assertOk()->assertSee('stangler')->assertDontSee('連絡フォーム');
-        $this->get('/privacy')->assertOk()->assertSee('アクセス解析や広告は使っていない')->assertDontSee('連絡フォーム');
+        $this->get('/privacy')->assertOk()->assertSee('外部の解析サービスと広告は使わない')->assertDontSee('連絡フォーム');
 
         config(['pokeca.contact_form_url' => 'https://example.com/contact']);
         $this->get('/about')->assertOk()->assertSee('https://example.com/contact');
         $this->get('/privacy')->assertOk()->assertSee('https://example.com/contact');
+    }
+
+    public function test_public_pages_show_site_name_and_unofficial_footer(): void
+    {
+        Carbon::setTestNow('2026-12-24 12:00:00');
+
+        foreach (['/', '/articles', '/articles/sample-published', '/glossary', '/corrections', '/about', '/privacy'] as $path) {
+            $res = $this->get($path);
+            $res->assertOk();
+            $res->assertSee('ポケカ素人の勉強ノート');
+            $res->assertSee('非公式のファンサイトです');
+        }
+
+        Carbon::setTestNow();
     }
 }
