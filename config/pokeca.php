@@ -2,6 +2,7 @@
 
 return [
     'contact_form_url' => env('CONTACT_FORM_URL'),
+    'admin_password_hash' => env('ADMIN_PASSWORD_HASH'),
     'pillars' => [
         1 => 'ポケモンとは何か',
         2 => 'カードゲームのルール',

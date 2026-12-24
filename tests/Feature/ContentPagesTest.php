@@ -3,11 +3,14 @@
 namespace Tests\Feature;
 
 use App\Support\ContentRepository;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Tests\TestCase;
 
 class ContentPagesTest extends TestCase
 {
+    use RefreshDatabase;
+
     public function test_home_and_articles_list_exclude_draft_and_future_and_filter_pillar(): void
     {
         Carbon::setTestNow('2026-12-24 12:00:00');

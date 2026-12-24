@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Comment;
 use App\Support\ContentRepository;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -70,9 +71,17 @@ class ContentController extends Controller
             abort(404);
         }
 
+        $comments = Comment::where('article_slug', $slug)
+            ->where('status', 'approved')
+            ->orderBy('created_at')
+            ->orderBy('id')
+            ->get();
+
         return view('articles.show', [
             'article' => $article,
             'pillars' => $this->pillars(),
+            'comments' => $comments,
+            'contactFormUrl' => config('pokeca.contact_form_url'),
         ]);
     }
 
