@@ -3,7 +3,7 @@
 @section('content')
   <article>
     <h1>{{ $article['title'] }}</h1>
-    <p class="meta">公開日: {{ $article['published_on'] }} / 最終確認日: {{ $article['checked_on'] }} / 柱: {{ $article['pillar'] }}</p>
+    <p class="meta">公開日: {{ $article['published_on'] }} / 最終確認日: {{ $article['checked_on'] }} / 柱: {{ $pillars[$article['pillar']] ?? $article['pillar'] }}</p>
 
     <div>{!! $article['html'] !!}</div>
 

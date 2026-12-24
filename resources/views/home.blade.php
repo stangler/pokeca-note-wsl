@@ -12,7 +12,7 @@
       @foreach ($articles as $article)
         <li class="article-item">
           <a href="/articles/{{ $article['slug'] }}">{{ $article['title'] }}</a>
-          <div class="meta">公開日: {{ $article['published_on'] }} / 柱: {{ $article['pillar'] }}</div>
+          <div class="meta">公開日: {{ $article['published_on'] }} / 柱: {{ $pillars[$article['pillar']] ?? $article['pillar'] }}</div>
         </li>
       @endforeach
     </ul>

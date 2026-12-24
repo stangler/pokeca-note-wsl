@@ -5,9 +5,9 @@
 
   <nav class="pillar-nav" aria-label="柱絞り込み">
     <a href="/articles">すべて</a>
-    @for ($i = 1; $i <= 5; $i++)
-      <a href="/articles?pillar={{ $i }}">柱{{ $i }}</a>
-    @endfor
+    @foreach ($pillars as $id => $name)
+      <a href="/articles?pillar={{ $id }}">{{ $id }}: {{ $name }}</a>
+    @endforeach
   </nav>
 
   @if ($articles === [])
@@ -17,7 +17,7 @@
       @foreach ($articles as $article)
         <li class="article-item">
           <a href="/articles/{{ $article['slug'] }}">{{ $article['title'] }}</a>
-          <div class="meta">公開日: {{ $article['published_on'] }} / 柱: {{ $article['pillar'] }}</div>
+          <div class="meta">公開日: {{ $article['published_on'] }} / 柱: {{ $pillars[$article['pillar']] ?? $article['pillar'] }}</div>
         </li>
       @endforeach
     </ul>

@@ -12,6 +12,7 @@
       <p class="site-title"><a href="/">ポケカ素人の勉強ノート</a></p>
       <nav class="site-nav" aria-label="メインメニュー">
         <a href="/articles">記事</a>
+        <a href="/glossary">用語集</a>
         <a href="/about">このサイトについて</a>
       </nav>
     </div>

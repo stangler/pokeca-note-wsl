@@ -13,12 +13,21 @@ class ContentController extends Controller
         return new ContentRepository(base_path('content'));
     }
 
+    /**
+     * @return array<int, string>
+     */
+    private function pillars(): array
+    {
+        return config('pokeca.pillars', []);
+    }
+
     public function home(): View
     {
         $articles = array_slice($this->repo()->publishedArticles(), 0, 5);
 
         return view('home', [
             'articles' => $articles,
+            'pillars' => $this->pillars(),
         ]);
     }
 
@@ -44,6 +53,7 @@ class ContentController extends Controller
         return view('articles.index', [
             'articles' => $items,
             'pillar' => $pillar,
+            'pillars' => $this->pillars(),
             'page' => $page,
             'totalPages' => $totalPages,
         ]);
@@ -62,6 +72,14 @@ class ContentController extends Controller
 
         return view('articles.show', [
             'article' => $article,
+            'pillars' => $this->pillars(),
+        ]);
+    }
+
+    public function glossary(): View
+    {
+        return view('glossary.index', [
+            'terms' => $this->repo()->glossaryTerms(),
         ]);
     }
 
