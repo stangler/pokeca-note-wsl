@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Comment;
+use App\Support\ClientIp;
 use App\Models\Correction;
 use App\Models\PageView;
 use App\Support\ContentRepository;
@@ -22,11 +23,11 @@ class AdminCommentController extends Controller
 
     public function login(Request $request): RedirectResponse
     {
-        $ipHash = hash('sha256', (string) $request->ip().'|'.(string) config('app.key'));
+        $ipHash = hash('sha256', ClientIp::resolve($request).'|'.(string) config('app.key'));
         $rateKey = 'admin-login:'.$ipHash;
         if (RateLimiter::tooManyAttempts($rateKey, 5)) {
             return back()->withErrors([
-                'password' => 'ログイン試行回数の上限（10分に5回）に達しました。しばらくしてからお試しください。',
+                'password' => 'しばらくしてから試してください（ログイン試行回数の上限に達しました）。',
             ]);
         }
 

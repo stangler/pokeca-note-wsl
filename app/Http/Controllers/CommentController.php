@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Comment;
+use App\Support\ClientIp;
 use App\Support\ContentRepository;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -21,12 +22,12 @@ class CommentController extends Controller
             abort(404);
         }
 
-        $ipHash = hash('sha256', (string) $request->ip().'|'.(string) config('app.key'));
+        $ipHash = hash('sha256', ClientIp::resolve($request).'|'.(string) config('app.key'));
         $rateKey = 'comment-submit:'.$ipHash;
         if (RateLimiter::tooManyAttempts($rateKey, 5)) {
             return back()
                 ->withInput()
-                ->withErrors(['body' => '投稿回数の上限（10分に5件）に達しました。しばらくしてからお試しください。']);
+                ->withErrors(['body' => 'しばらくしてから試してください（投稿回数の上限に達しました）。']);
         }
 
         $validated = $request->validate([
