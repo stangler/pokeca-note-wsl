@@ -2,16 +2,16 @@
 
 @section('content')
   <h1>ポケカ素人の勉強ノート</h1>
-  <p>50代の初心者がポケモンカードを学んだ記録です。</p>
+  <p>50代の初心者がポケカを学んだ記録を公開し、詳しい人のつっこみを受けて直すサイト。</p>
 
-  <h2>最新の記事</h2>
+  <h2>新着記事</h2>
   @if ($articles === [])
-    <p>公開中の記事はまだありません。</p>
+    <p>公開中の記事なし。</p>
   @else
     <ul class="article-list">
       @foreach ($articles as $article)
         <li class="article-item">
-          <a href="{{ route('articles.show', $article['slug']) }}">{{ $article['title'] }}</a>
+          <a href="/articles/{{ $article['slug'] }}">{{ $article['title'] }}</a>
           <div class="meta">公開日: {{ $article['published_on'] }} / 柱: {{ $pillars[$article['pillar']] ?? $article['pillar'] }}</div>
         </li>
       @endforeach
