@@ -17,6 +17,25 @@
     @endif
   </article>
 
+
+  @if ($corrections->isNotEmpty())
+    <section aria-label="この内容の訂正">
+      <h2>この内容の訂正</h2>
+      <ul class="article-list">
+        @foreach ($corrections as $correction)
+          <li class="article-item">
+            <div class="meta">
+              {{ optional($correction->corrected_on)->format("Y-m-d") }}
+              @if ($correction->credit_name)
+                / 情報提供: {{ $correction->credit_name }}
+              @endif
+            </div>
+            <p style="white-space: pre-line;">{{ $correction->body }}</p>
+          </li>
+        @endforeach
+      </ul>
+    </section>
+  @endif
   <section aria-label="読者からのコメント">
     <h2>コメント・つっこみ</h2>
     @if ($comments->isEmpty())

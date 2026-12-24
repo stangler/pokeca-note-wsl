@@ -3,7 +3,12 @@
 @section('content')
   <h1>投稿管理</h1>
 
-  <p class="meta">未確認: {{ $pendingCount }}件</p>
+  <p class="meta">
+    未確認: {{ $pendingCount }}件 /
+    <a href="{{ route('admin.corrections.index') }}">訂正の記録管理</a> /
+    <a href="{{ route('admin.views.index') }}">表示回数</a> /
+    <a href="{{ route('admin.export') }}">JSON控え保存</a>
+  </p>
 
   <form method="POST" action="{{ route('admin.logout') }}">
     @csrf
@@ -28,6 +33,7 @@
             @if ($comment->has_url)
               / <strong>URLあり</strong>
             @endif
+            / <a href="{{ route('admin.corrections.index', ['from_comment' => $comment->id]) }}">この投稿を元に訂正を登録</a>
           </div>
 
           <p style="white-space: pre-line;">{{ $comment->body }}</p>
