@@ -15,7 +15,7 @@ class ContentController extends Controller
 {
     private function repo(): ContentRepository
     {
-        return new ContentRepository(base_path('content'));
+        return new ContentRepository((string) (config('pokeca.content_path') ?: base_path('content')));
     }
 
     /**

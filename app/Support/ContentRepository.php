@@ -10,8 +10,10 @@ class ContentRepository
 {
     private GithubFlavoredMarkdownConverter $converter;
 
-    public function __construct(private readonly string $basePath)
+    public function __construct(private ?string $basePath = null)
     {
+        $this->basePath = $basePath ?: (string) (config('pokeca.content_path') ?: base_path('content'));
+
         $this->converter = new GithubFlavoredMarkdownConverter([
             'html_input' => 'strip',
             'allow_unsafe_links' => false,

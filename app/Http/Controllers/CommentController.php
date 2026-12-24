@@ -17,7 +17,7 @@ class CommentController extends Controller
             abort(404);
         }
 
-        $repo = new ContentRepository(base_path('content'));
+        $repo = new ContentRepository((string) (config('pokeca.content_path') ?: base_path('content')));
         if ($repo->findPublishedArticle($slug) === null) {
             abort(404);
         }

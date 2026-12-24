@@ -11,6 +11,19 @@ class CommentsAndAdminTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $dir = storage_path('framework/testing/fixture-content');
+        \Illuminate\Support\Facades\File::deleteDirectory($dir);
+        \Illuminate\Support\Facades\File::makeDirectory($dir.'/articles', 0755, true);
+        \Illuminate\Support\Facades\File::makeDirectory($dir.'/glossary', 0755, true);
+        \Illuminate\Support\Facades\File::copyDirectory(base_path('tests/Fixtures/content/articles'), $dir.'/articles');
+        \Illuminate\Support\Facades\File::copyDirectory(base_path('tests/Fixtures/content/glossary'), $dir.'/glossary');
+        config(['pokeca.content_path' => $dir]);
+    }
+
     public function test_pending_and_approved_comment_visibility_and_html_escaping(): void
     {
         Carbon::setTestNow('2026-12-24 12:00:00');
