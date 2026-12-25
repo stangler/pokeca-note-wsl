@@ -3,6 +3,7 @@
 @section('content')
   <h1>ポケカ素人の勉強ノート</h1>
   <p>50代の初心者がポケカを学んだ記録を公開し、詳しい人のつっこみを受けて直すサイト。</p>
+  <img src="/images/top-note.svg" alt="開いた勉強ノートと数枚のカードの図" width="600" height="260">
 
   <h2>新着記事</h2>
   @if ($articles === [])

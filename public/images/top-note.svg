@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" width="600" height="260" role="img" aria-labelledby="top-note-title">
+  <title id="top-note-title">開いた勉強ノートと数枚のカードの図</title>
+  <rect x="0" y="0" width="600" height="260" rx="12" fill="#fffdf8" stroke="#e3d5c0" stroke-width="2" />
+
+  <!-- 開いたノート -->
+  <path d="M 52 44 Q 178 34 294 52 L 294 222 Q 178 206 52 216 Z" fill="#fffdf8" stroke="#3e2f23" stroke-width="2.5" stroke-linejoin="round" />
+  <path d="M 306 52 Q 422 34 548 44 L 548 216 Q 422 206 306 222 Z" fill="#fffdf8" stroke="#3e2f23" stroke-width="2.5" stroke-linejoin="round" />
+  <path d="M 294 52 Q 300 58 306 52 L 306 222 Q 300 218 294 222 Z" fill="#e3d5c0" stroke="#3e2f23" stroke-width="2" />
+
+  <!-- 差し色のしおり -->
+  <path d="M 332 45 L 350 45 L 350 104 L 341 96 L 332 104 Z" fill="#a4492a" />
+
+  <!-- 左ページの罫線 -->
+  <line x1="80" y1="82" x2="268" y2="74" stroke="#e3d5c0" stroke-width="2" stroke-linecap="round" />
+  <line x1="80" y1="112" x2="268" y2="104" stroke="#e3d5c0" stroke-width="2" stroke-linecap="round" />
+  <line x1="80" y1="142" x2="268" y2="134" stroke="#e3d5c0" stroke-width="2" stroke-linecap="round" />
+  <line x1="80" y1="172" x2="232" y2="166" stroke="#e3d5c0" stroke-width="2" stroke-linecap="round" />
+
+  <!-- 右ページの罫線 -->
+  <line x1="332" y1="126" x2="520" y2="134" stroke="#e3d5c0" stroke-width="2" stroke-linecap="round" />
+  <line x1="332" y1="156" x2="520" y2="164" stroke="#e3d5c0" stroke-width="2" stroke-linecap="round" />
+  <line x1="332" y1="186" x2="482" y2="192" stroke="#e3d5c0" stroke-width="2" stroke-linecap="round" />
+
+  <!-- 無地のカード3枚（ノート右下に重ねて配置） -->
+  <g transform="translate(384 122) rotate(-10)">
+    <rect x="0" y="0" width="54" height="76" rx="5" fill="#fffdf8" stroke="#3e2f23" stroke-width="2" />
+    <rect x="7" y="7" width="40" height="62" rx="3" fill="none" stroke="#e3d5c0" stroke-width="1.5" />
+  </g>
+  <g transform="translate(432 128) rotate(3)">
+    <rect x="0" y="0" width="54" height="76" rx="5" fill="#fffdf8" stroke="#3e2f23" stroke-width="2" />
+    <rect x="7" y="7" width="40" height="62" rx="3" fill="none" stroke="#e3d5c0" stroke-width="1.5" />
+  </g>
+  <g transform="translate(480 120) rotate(14)">
+    <rect x="0" y="0" width="54" height="76" rx="5" fill="#fffdf8" stroke="#a4492a" stroke-width="2" />
+    <rect x="7" y="7" width="40" height="62" rx="3" fill="none" stroke="#e3d5c0" stroke-width="1.5" />
+  </g>
+</svg>

@@ -145,7 +145,12 @@ img {
   display: block;
   max-width: 100%;
   height: auto;
+  margin: 20px auto;
   border-radius: 6px;
+}
+
+img[src$="timeline.svg"] {
+  max-width: 420px;
 }
 
 table {

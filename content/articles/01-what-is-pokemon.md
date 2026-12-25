@@ -11,7 +11,7 @@ sources:
   - name: ポケモン公式ぜんこく図鑑の紹介（公式）
     url: https://www.pokemon.co.jp/goods/2026/260515_da01.html
   - name: アニメ「ポケットモンスター」の解説（非公式のファンwiki）
-    url: https://pocketmonsters.fandom.com/ja/wiki/%E3%83%9D%E3%82%B1%E3%83%83%E3%83%88%E3%83%A2%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%BC_(%E3%82%A2%E3%83%8B%E3%83%A1)
+    url: https://pocketmonsters.fandom.com/ja/wiki/%E3%83%9D%E3%82%B1%E3%83%A2%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%BC_(%E3%82%A2%E3%83%8B%E3%83%A1)
 ---
 
 ## 分からなかったこと
@@ -31,6 +31,8 @@ sources:
 - アニメ：1997年4月1日放送開始
 
 出た順番は、ゲーム、カード、アニメ。
+
+![ゲーム、カード、アニメの順に始まったことを示す図](/images/timeline.svg)
 
 ### 「世代」とは何か
 

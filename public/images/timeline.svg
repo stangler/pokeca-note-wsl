@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 410" width="360" height="410" role="img" aria-labelledby="timeline-title">
+  <title id="timeline-title">ゲーム、カード、アニメの順に始まったことを示す図</title>
+  <rect x="0" y="0" width="360" height="410" rx="12" fill="#fffdf8" stroke="#e3d5c0" stroke-width="2" />
+
+  <!-- 1. ゲーム -->
+  <rect x="24" y="24" width="312" height="92" rx="10" fill="#fffdf8" stroke="#a4492a" stroke-width="2.5" />
+  <text x="42" y="60" fill="#a4492a" font-family="sans-serif" font-size="22" font-weight="700">1. ゲーム</text>
+  <text x="42" y="94" fill="#3e2f23" font-family="sans-serif" font-size="19">1996年2月27日</text>
+
+  <!-- 矢印1 -->
+  <line x1="180" y1="116" x2="180" y2="144" stroke="#a4492a" stroke-width="3" stroke-linecap="round" />
+  <polygon points="171,140 189,140 180,154" fill="#a4492a" />
+
+  <!-- 2. カード -->
+  <rect x="24" y="156" width="312" height="92" rx="10" fill="#fffdf8" stroke="#3e2f23" stroke-width="2" />
+  <text x="42" y="192" fill="#3e2f23" font-family="sans-serif" font-size="22" font-weight="700">2. カード</text>
+  <text x="42" y="226" fill="#3e2f23" font-family="sans-serif" font-size="19">1996年10月20日</text>
+
+  <!-- 矢印2 -->
+  <line x1="180" y1="248" x2="180" y2="276" stroke="#a4492a" stroke-width="3" stroke-linecap="round" />
+  <polygon points="171,272 189,272 180,286" fill="#a4492a" />
+
+  <!-- 3. アニメ -->
+  <rect x="24" y="288" width="312" height="92" rx="10" fill="#fffdf8" stroke="#3e2f23" stroke-width="2" />
+  <text x="42" y="324" fill="#3e2f23" font-family="sans-serif" font-size="22" font-weight="700">3. アニメ</text>
+  <text x="42" y="358" fill="#3e2f23" font-family="sans-serif" font-size="19">1997年4月1日</text>
+</svg>
